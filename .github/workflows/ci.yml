@@ -1,0 +1,21 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  static:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Manifests are valid JSON and the hooks module exists
+        run: |
+          for f in .claude-plugin/plugin.json .claude-plugin/marketplace.json hooks/hooks.json; do
+            python3 -m json.tool "$f" > /dev/null
+          done
+          test -f hooks/register.tsx
+      - name: No absolute home paths in the repo
+        run: "! grep -rnE '/(Users|home)/[A-Za-z0-9_.-]+' --exclude-dir=.git ."
+# What this CI does NOT cover: `claude plugin validate`, `claude plugin test` and
+# the TypeScript check need the Claude Code CLI, which writes the engine's type
+# declarations. Run them locally (see README, Development).

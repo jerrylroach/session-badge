@@ -1,0 +1,47 @@
+{
+  "name": "session-badge",
+  "version": "0.1.0",
+  "description": "Shows a short Claude session id, model and working directory above the prompt, and adds /session-id for ready-to-paste lines.",
+  "license": "MIT",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "format": {
+      "type": "string",
+      "title": "Badge format",
+      "description": "What the badge shows: id, id-model, or id-model-cwd.",
+      "options": [
+        "id",
+        "id-model",
+        "id-model-cwd"
+      ],
+      "default": "id-model-cwd"
+    },
+    "idLength": {
+      "type": "number",
+      "title": "Id characters",
+      "description": "How many leading characters of the session id to show (4 to 36). The full id is always in /session-id.",
+      "default": 8
+    },
+    "cwdSegments": {
+      "type": "number",
+      "title": "Directory segments",
+      "description": "How many trailing path segments of the working directory to show.",
+      "default": 1
+    },
+    "placement": {
+      "type": "string",
+      "title": "Where to show it",
+      "description": "band (above the prompt), statusline (terminal status line), or both.",
+      "options": [
+        "band",
+        "statusline",
+        "both"
+      ],
+      "default": "band"
+    }
+  },
+  "author": {
+    "name": "Jerry Roche"
+  },
+  "repository": "https://github.com/jerrylroach/session-badge"
+}

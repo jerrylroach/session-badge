@@ -1,0 +1,14 @@
+{
+  "name": "session-badge",
+  "owner": {
+    "name": "Jerry Roche"
+  },
+  "plugins": [
+    {
+      "name": "session-badge",
+      "source": "./",
+      "description": "Shows a short session id, model and directory; /session-id gives paste-ready lines."
+    }
+  ],
+  "description": "Session id badge for Claude Code."
+}
